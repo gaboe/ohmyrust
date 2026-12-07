@@ -22,6 +22,8 @@ confidence-threshold = 0.8
 [bans]
 multiple-versions = "warn"
 wildcards = "allow"
+# gmac: ring has no post-quantum key exchange; use rustls with aws-lc-rs.
+deny = [{ crate = "ring", reason = "no post-quantum key exchange; use aws-lc-rs" }]
 
 [sources]
 unknown-registry = "deny"

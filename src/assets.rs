@@ -9,8 +9,6 @@ pub const OPENAI_YAML: &str = include_str!("../skills/ohmyrust/agents/openai.yam
 
 pub const REF_AGENT_PITFALLS: &str =
     include_str!("../skills/ohmyrust/references/agent-pitfalls.md");
-pub const REF_BUILD_AND_CACHE: &str =
-    include_str!("../skills/ohmyrust/references/build-and-cache.md");
 pub const REF_CRATE_STACK: &str = include_str!("../skills/ohmyrust/references/crate-stack.md");
 pub const REF_FAST_ITERATION: &str =
     include_str!("../skills/ohmyrust/references/fast-iteration.md");
@@ -33,7 +31,6 @@ pub const SKILL_BUNDLE: &[(&str, &str)] = &[
     ("assets/justfile", JUSTFILE),
     ("assets/lints.toml", LINTS_TOML),
     ("references/agent-pitfalls.md", REF_AGENT_PITFALLS),
-    ("references/build-and-cache.md", REF_BUILD_AND_CACHE),
     ("references/crate-stack.md", REF_CRATE_STACK),
     ("references/fast-iteration.md", REF_FAST_ITERATION),
     ("references/idiomatic-and-lints.md", REF_IDIOMATIC_AND_LINTS),
