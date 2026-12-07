@@ -59,42 +59,6 @@ await_holding_lock = "deny"
 - In each member `Cargo.toml`, add `[lints] workspace = true`.
 - If the workspace grows past ~4 crates, add `cargo-hakari` to unify dependency features.
 
-## 5. Headless-Testable GPU GUI (`anomalyco/rune`)
+## 5. Desktop GUI
 
-```toml
-[dependencies]
-rune = { git = "https://github.com/anomalyco/rune", rev = "<pinned-dev-commit>" }
-rune-kit = { git = "https://github.com/anomalyco/rune", rev = "<pinned-dev-commit>" }
-```
-
-- Always pin a specific `rev` from `dev`.
-- Write headless tests that step the virtual clock, assert AccessKit element tree state, and snapshot PNGs.
-
-## 6. High-FPS Desktop App (`gpui` + `gpui-component`)
-
-```toml
-[dependencies]
-gpui = "0.2"
-gpui-component = "0.5"
-```
-
-- Structure state as `Entity<T>` and views implementing `Render`.
-- Use `gpui-component` for virtualized tables, dock layouts, command palettes, and themed desktop controls.
-
-## 7. Elm-Architecture Cross-Platform GUI (`iced`)
-
-```toml
-[dependencies]
-iced = "0.13"
-```
-
-- Keep state transitions pure in `update(&mut self, message: Message)` and rendering declarative in `view(&self) -> Element<'_, Message>`.
-
-## 8. Immediate-Mode Tooling GUI (`egui` / `eframe`)
-
-```toml
-[dependencies]
-eframe = "0.31"
-```
-
-- Ideal for internal dashboards, debuggers, and utilities; keep app state in a plain `struct` implementing `eframe::App`.
+Use GPUI with GPUI Kit, pinned to the exact versions of the other apps in `~/op` (see gtop). Verify screens with `gpui-shots`.
