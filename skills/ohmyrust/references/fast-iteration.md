@@ -86,11 +86,7 @@ CARGO_PROFILE_DEV_CODEGEN_BACKEND=cranelift cargo +nightly build -Zcodegen-backe
   cargo llvm-cov --all-features --workspace --json
   ```
   Feed uncovered lines back to the agent instead of guessing what to test.
-- **Mutation testing (`cargo-mutants`):**
-  ```bash
-  cargo mutants --in-diff <git-diff-or-crate>
-  ```
-  Verifies agent-written tests actually fail when logic is mutated.
+- **Mutation testing:** in gmac repositories run `mutants-run` (sharded `cargo-mutants` with its own target folders); elsewhere `cargo mutants --in-diff <diff>`.
 - **Monorepo feature unification (`cargo-hakari`):**
   Generates a `workspace-hack` crate so Cargo does not recompile shared dependencies with divergent feature sets.
 - **Dead dependency pruning (`cargo-machete`):**

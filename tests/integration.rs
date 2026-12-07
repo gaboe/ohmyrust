@@ -72,7 +72,6 @@ fn all_referenced_tier3_files_and_assets_exist() {
         "assets/justfile",
         "assets/lints.toml",
         "assets/ci.yml",
-        "references/build-and-cache.md",
         "references/fast-iteration.md",
         "references/idiomatic-and-lints.md",
         "references/agent-pitfalls.md",
