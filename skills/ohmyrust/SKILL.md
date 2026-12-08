@@ -31,7 +31,7 @@ Copy [assets/lints.toml](assets/lints.toml) into `[workspace.lints]` (or `[lints
 cargo run -q --release --manifest-path ~/op/ohmyrust/Cargo.toml -- audit --cwd <repo> --exclude target --json
 ```
 
-The CLI is the pure-Rust crate at the root of `~/op/ohmyrust` and always matches the checked-out `gmac` branch. `--list-rules` prints the rules. Record a justified exception with `... -- waive <RULE_ID> --reason "..." [--file <path>] --cwd <repo>`; it writes `.ohmyrust/project.json`. Skip `clean` (the cargo fork and `prune-build-dirs` own `./target`) and `new rune-gui` (GUI apps use GPUI with GPUI Kit); `gate` duplicates the repository's own check.
+The CLI is the pure-Rust crate at the root of `~/op/ohmyrust` and always matches the checked-out `gmac` branch. `--list-rules` prints the rules. Record a justified exception with `... -- waive <RULE_ID> --reason "..." [--file <path>] --cwd <repo>`; it writes `.ohmyrust/project.json` and adds `.ohmyrust/` to the repository's `.gitignore`, so a waiver stays local to the checkout. `audit --format sarif` prints SARIF for code scanning. `deps --cwd <repo> --json` lists duplicate crate versions in `Cargo.lock`; `timings --cwd <repo> --json` ranks the slowest crates of a build (`--run` starts `cargo build --timings` through the shim). Skip `clean` (the cargo fork and `prune-build-dirs` own `./target`) and `new rune-gui` (GUI apps use GPUI with GPUI Kit); `gate` duplicates the repository's own check. Skip `mcp` and `install --mcp` too: the CLI above gives agents the same audit, and `gmac skill-links` installs the skill.
 
 ## Crates
 
