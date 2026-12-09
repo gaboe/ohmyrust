@@ -5,7 +5,7 @@ description: Rust engineering rules for agents (gmac fork of agnogad/ohmyrust). 
 
 # ohmyrust (gmac)
 
-This is the gmac branch of [agnogad/ohmyrust](https://github.com/agnogad/ohmyrust). Global AGENTS.md wins over every line here: plain `cargo` is our fork through the shim, Mac tools are Rust crates in `~/op/gmac`, helper scripts are Bun, GUI apps use GPUI with GPUI Kit.
+This is the gmac branch of [agnogad/ohmyrust](https://github.com/agnogad/ohmyrust). Global AGENTS.md wins over every line here: plain `cargo` is our fork through the shim, Mac tools are Rust crates in `~/op/gmac`, helper scripts are Bun outside a Rust repository and `cargo xtask` inside one (template 6 in `references/project-templates.md`), GUI apps use GPUI with GPUI Kit.
 
 ## Engineering floor
 
