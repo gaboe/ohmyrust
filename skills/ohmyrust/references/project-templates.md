@@ -62,3 +62,31 @@ await_holding_lock = "deny"
 ## 5. Desktop GUI
 
 Use GPUI with GPUI Kit, pinned to the exact versions of the other apps in `~/op` (see gtop). Verify screens with `gpui-shots`.
+
+## 6. Repository tooling (`cargo xtask`)
+
+Build, package, sign, release, check and benchmark commands of a Rust repository live in an `xtask` workspace member, not in `.sh`, `.py` or `.ts` files:
+
+```toml
+# .cargo/config.toml
+[alias]
+xtask = "run --package xtask --"
+```
+
+```toml
+# xtask/Cargo.toml
+[package]
+name = "xtask"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+xshell = "0.2"
+```
+
+- One `clap` subcommand per task (`cargo xtask package`, `cargo xtask release-notes`); run external tools through `xshell::cmd!`, which quotes each argument.
+- Keep the logic in functions with unit tests, so `cargo test --workspace` covers the tooling.
+- Use another language only where the host requires it: framework UI code (NSH TSX, Tinycast), fixtures for another language, code inside a container or firmware toolchain, Blender or CAD scripts.
