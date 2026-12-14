@@ -19,7 +19,7 @@ Every Rust change you write or review meets this floor:
 6. **Lean features.** Libraries enable only the features they use; `tokio` `full` belongs in binaries.
 7. **Checked casts.** `TryFrom`/`try_into()` where an `as` cast can truncate or flip sign.
 
-8. **Honest verification.** Never report a gate as passed when `ohmyrust audit` scored it below the `--min-score` you set, or a gmac check (`cargo clippy`, `cargo test`) was skipped or failed.
+8. **Honest verification.** Never report a gate as passed when `ohmyrust audit` scored it below the `--min-score` (or `--min-normalized-score`) you set, or a gmac check (`cargo clippy`, `cargo test`) was skipped or failed.
 
 Details and examples: [references/agent-pitfalls.md](references/agent-pitfalls.md), [references/idiomatic-and-lints.md](references/idiomatic-and-lints.md).
 
@@ -31,7 +31,7 @@ Copy [assets/lints.toml](assets/lints.toml) into `[workspace.lints]` (or `[lints
 cargo run -q --release --manifest-path ~/op/ohmyrust/Cargo.toml -- audit --cwd <repo> --exclude target --json
 ```
 
-The CLI is the pure-Rust crate at the root of `~/op/ohmyrust` and always matches the checked-out `gmac` branch. `--list-rules` prints the 24 rules; `--changed` scans only changed files. Record a justified exception with `... -- waive <RULE_ID> --reason "..." [--file <path>] [--expires YYYY-MM-DD] --cwd <repo>`; it writes `.ohmyrust/project.json` and adds `.ohmyrust/` to the repository's `.gitignore`, so a waiver stays local to the checkout, and an expired waiver no longer suppresses its finding. `audit --format sarif` prints SARIF for code scanning. `deps --cwd <repo> --json` lists duplicate crate versions in `Cargo.lock`; `timings --cwd <repo> --json` ranks the slowest crates of a build (`--run` starts `cargo build --timings` through the shim). Skip `clean` (the cargo fork and `prune-build-dirs` own `./target`) and `new rune-gui` (GUI apps use GPUI with GPUI Kit); `gate` duplicates the repository's own check. Skip `mcp` and `install --mcp` too: the CLI above gives agents the same audit, and `gmac skill-links` installs the skill.
+The CLI is the pure-Rust crate at the root of `~/op/ohmyrust` and always matches the checked-out `gmac` branch. `--list-rules` prints the 24 rules; `--changed` scans only changed files; `--min-normalized-score <0-100>` gates on the size-normalized score (finding density per KLOC), which compares repositories of different size. Record a justified exception with `... -- waive <RULE_ID> --reason "..." [--file <path>] [--expires YYYY-MM-DD] --cwd <repo>`; it writes `.ohmyrust/project.json` and adds `.ohmyrust/` to the repository's `.gitignore`, so a waiver stays local to the checkout; `waive --list` prints the recorded waivers and `waive --remove <RULE_ID>` deletes one. `audit --format sarif` prints SARIF for code scanning. `deps --cwd <repo> --json` lists duplicate crate versions in `Cargo.lock` (`--fail-on-duplicates` and `--fail-on-openssl` exit non-zero for CI); `timings --cwd <repo> --json` ranks the slowest crates of a build (`--run` starts `cargo build --timings` through the shim). Skip `clean` (the cargo fork and `prune-build-dirs` own `./target`) and `new rune-gui` (GUI apps use GPUI with GPUI Kit); `gate` duplicates the repository's own check. Skip `mcp` and `install --mcp` too: the CLI above gives agents the same audit, and `gmac skill-links` installs the skill.
 
 ## Crates
 
