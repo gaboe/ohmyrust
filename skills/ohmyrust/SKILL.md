@@ -25,7 +25,7 @@ Details and examples: [references/agent-pitfalls.md](references/agent-pitfalls.m
 
 ## Retrofitting a repository
 
-Copy [assets/lints.toml](assets/lints.toml) into `[workspace.lints]` (or `[lints]`), [assets/clippy.toml](assets/clippy.toml) next to `Cargo.toml`, and [assets/deny.toml](assets/deny.toml). A lint with existing hits starts as `warn` and moves to `deny` once its crate is clean. Measure the hits first with the static scan:
+Copy [assets/lints.toml](assets/lints.toml) into `[workspace.lints]` (or `[lints]`), [assets/clippy.toml](assets/clippy.toml) next to `Cargo.toml`, and [assets/deny.toml](assets/deny.toml). A lint with existing hits starts as `warn` and moves to `deny` once its crate is clean; when CI runs clippy with `-D warnings`, start it as `allow` instead and add `#![deny(...)]` at the root of each crate you clean. Every Docker build context that runs clippy or `cargo fmt` must copy `clippy.toml` (and `rustfmt.toml`): without it the `allow-*-in-tests` keys are gone and test helpers fail. Run `cargo fmt --all -- --check` after adding `#![allow(..., reason = "...")]` lines, because long ones wrap. Measure the hits first with the static scan:
 
 ```sh
 cargo run -q --release --manifest-path ~/op/ohmyrust/Cargo.toml -- audit --cwd <repo> --exclude target --json
