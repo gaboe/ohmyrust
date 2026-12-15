@@ -23,3 +23,4 @@ Global AGENTS.md wins. Concretely:
 - `skills/ohmyrust/SKILL.md` is ours: merge new upstream rules into its Engineering floor instead of taking upstream's file.
 - Lint and clippy settings: take upstream's additions unless they conflict with a rule above.
 - `LARGE_FILE_LOC` is `Severity::Error` in `src/audit.rs` and `src/audit_cargo.rs`: a gmac rule is an error or absent, never a warning. Keep this patch until upstream makes the severity configurable.
+- `lints/` is ours: the dylint library `gmac_lints` (lint `large_file`, the 800-line cap as a compiler error). Upstream has no such folder, so a rebase never conflicts there; the root `Cargo.toml` stays untouched.

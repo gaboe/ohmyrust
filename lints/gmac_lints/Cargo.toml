@@ -1,0 +1,19 @@
+[package]
+name = "gmac_lints"
+version = "0.1.0"
+authors = ["gaboe"]
+description = "Dylint lints of the gmac fork of ohmyrust"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+dylint_linting = "6.0"
+
+[dev-dependencies]
+dylint_testing = "6.0"
+
+[package.metadata.rust-analyzer]
+rustc_private = true
