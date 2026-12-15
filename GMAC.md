@@ -22,3 +22,4 @@ Global AGENTS.md wins. Concretely:
 - Helper scripts run with `bun`. Upstream's CLI is Rust since v0.2.0 (`src/`, `tests/`): run it through plain `cargo run` from the checkout, never install it over `skills/ohmyrust`. Leave the CLI source (`clean`, `doctor`, `new rune-gui`) as upstream has it to keep rebases clean; `SKILL.md` documents only the commands we use (`audit`, `waive`).
 - `skills/ohmyrust/SKILL.md` is ours: merge new upstream rules into its Engineering floor instead of taking upstream's file.
 - Lint and clippy settings: take upstream's additions unless they conflict with a rule above.
+- `LARGE_FILE_LOC` is `Severity::Error` in `src/audit.rs` and `src/audit_cargo.rs`: a gmac rule is an error or absent, never a warning. Keep this patch until upstream makes the severity configurable.

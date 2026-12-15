@@ -21,6 +21,8 @@ Every Rust change you write or review meets this floor:
 
 8. **Honest verification.** Never report a gate as passed when `ohmyrust audit` scored it below the `--min-score` (or `--min-normalized-score`) you set, or a gmac check (`cargo clippy`, `cargo test`) was skipped or failed.
 
+9. **Small files and functions.** A production `.rs` file has at most 800 lines (audit rule `LARGE_FILE_LOC`, an error in gmac) and a function at most 100 lines (clippy `too_many_lines`, `deny`). Split a larger one into modules by what belongs together.
+
 Details and examples: [references/agent-pitfalls.md](references/agent-pitfalls.md), [references/idiomatic-and-lints.md](references/idiomatic-and-lints.md).
 
 ## Retrofitting a repository

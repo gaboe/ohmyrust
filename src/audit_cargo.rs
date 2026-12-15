@@ -139,7 +139,7 @@ pub const RULES: &[RuleDef] = &[
     },
     RuleDef {
         id: "LARGE_FILE_LOC",
-        severity: Severity::Warn,
+        severity: Severity::Error,
         summary: "Production .rs file exceeds 800 lines; split into cohesive modules",
     },
     RuleDef {
