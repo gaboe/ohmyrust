@@ -4,6 +4,9 @@
 # Ban raw boolean parameters; prefer descriptive two-variant enums.
 max-fn-params-bools = 0
 
+# A function longer than this fails too_many_lines (deny in lints.toml).
+too-many-lines-threshold = 100
+
 # Allow panic/print helpers inside #[cfg(test)] while keeping production strict.
 allow-unwrap-in-tests = true
 allow-expect-in-tests = true

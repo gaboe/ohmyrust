@@ -588,7 +588,7 @@ fn audit_lines(lines: &[&str], rel_path: &str) -> (Vec<Finding>, usize) {
     if path_scope.is_production_code() && lines.len() > 800 {
         findings.push(Finding {
             rule: "LARGE_FILE_LOC".to_owned(),
-            severity: Severity::Warn,
+            severity: Severity::Error,
             file: rel_path.to_owned(),
             line: 1,
             scope: path_scope,
