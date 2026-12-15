@@ -1,0 +1,10 @@
+error: file has 801 lines (limit 800); split it into modules by what belongs together
+  --> $DIR/over_limit.rs:1:1
+   |
+LL | // filler 1
+   | ^^^^^^^^^^^
+   |
+   = note: `#[deny(large_file)]` on by default
+
+error: aborting due to 1 previous error
+
